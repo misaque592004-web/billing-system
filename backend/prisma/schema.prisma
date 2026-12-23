@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  username     String   @unique
+  email        String   @unique
+  phone        String   @default("")
+  passwordHash String
+  role         String   @default("CASHIER")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  sales        Sale[]
+
+  @@index([role, active])
+}
+
+model Product {
+  id             Int        @id @default(autoincrement())
+  code           String     @unique
+  name           String
+  category       String     @default("Groceries")
+  unit           String     @default("Piece")
+  price          Float
+  gstPercent     Float      @default(0)
+  discountPercent Float    @default(0)
+  stock          Int        @default(0)
+  description    String     @default("")
+  active         Boolean    @default(true)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  saleItems      SaleItem[]
+
+  @@index([category, active])
+  @@index([name])
+}
+
+model CompanySettings {
+  id          Int      @id @default(1)
+  companyName String
+  gstNumber   String
+  mobileNumber String
+  emailAddress String
+  address     String
+  state       String
+  pincode     String
+  logoData    String   @default("")
+  updatedAt   DateTime @updatedAt
+}
+
+model Sale {
+  id                 Int        @id @default(autoincrement())
+  invoiceNumber      String     @unique
+  cashierId          Int
+  customerName       String     @default("")
+  customerMobile     String     @default("")
+  subtotal           Float
+  discountTotal      Float
+  billDiscountAmount Float      @default(0)
+  taxTotal           Float
+  grandTotal         Float
+  paymentMethod      String     @default("CASH")
+  paymentDetails     String     @default("{}")
+  amountReceived     Float      @default(0)
+  changeDue          Float      @default(0)
+  status             String     @default("COMPLETED")
+  createdAt          DateTime   @default(now())
+  cashier            User       @relation(fields: [cashierId], references: [id])
+  items              SaleItem[]
+
+  @@index([createdAt])
+  @@index([cashierId, createdAt])
+}
+
+model SaleItem {
+  id              Int      @id @default(autoincrement())
+  saleId          Int
+  productId       Int?
+  productCode     String
+  productName     String
+  unit            String
+  quantity        Int
+  unitPrice       Float
+  gstPercent      Float
+  discountPercent Float
+  subtotal        Float
+  discountAmount  Float
+  billDiscountAmount Float @default(0)
+  taxableAmount   Float    @default(0)
+  taxAmount       Float
+  total           Float
+  sale            Sale     @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  product         Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([saleId])
+}

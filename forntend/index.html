@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b35">
+  <title>Sign in | MICS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2926;
+      --muted: #75817d;
+      --green: #176b54;
+      --green-dark: #125440;
+      --line: #e5eae7;
+      --surface: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 36px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(211, 226, 215, 0.6), transparent 33%),
+        #f3f5f1;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .login-shell {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      width: min(100%, 1040px);
+      min-height: 650px;
+      overflow: hidden;
+      border: 1px solid rgba(25, 55, 45, 0.07);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: 0 28px 80px rgba(27, 48, 39, 0.13), 0 4px 14px rgba(27, 48, 39, 0.04);
+    }
+
+    .brand-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      overflow: hidden;
+      padding: 42px;
+      color: #f6fbf7;
+      background:
+        radial-gradient(ellipse at 82% 77%, rgba(47, 133, 94, 0.38), transparent 33%),
+        linear-gradient(145deg, #16483c, #10362f 70%, #0d302a);
+    }
+
+    .brand-panel::before,
+    .brand-panel::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+      border: 1px solid rgba(225, 245, 229, 0.11);
+      border-radius: 50%;
+    }
+
+    .brand-panel::before {
+      width: 380px;
+      height: 380px;
+      right: -180px;
+      top: 22%;
+    }
+
+    .brand-panel::after {
+      width: 290px;
+      height: 290px;
+      right: -135px;
+      top: 29%;
+    }
+
+    .brand-content,
+    .brand-footer,
+    .brand-mark {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .mark-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      color: #d4f1dc;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .brand-content {
+      margin-top: 68px;
+    }
+
+    .eyebrow {
+      margin: 0 0 15px;
+      color: #a9d8bb;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.9px;
+      text-transform: uppercase;
+    }
+
+    .brand-content h1 {
+      max-width: 360px;
+      margin: 0;
+      font-size: clamp(34px, 4vw, 45px);
+      font-weight: 600;
+      letter-spacing: -1.9px;
+      line-height: 1.13;
+    }
+
+    .brand-copy {
+      max-width: 330px;
+      margin: 18px 0 0;
+      color: #c0d5ca;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .receipt-card {
+      width: min(100%, 330px);
+      margin: 43px 0 0 12px;
+      padding: 19px 20px 17px;
+      transform: rotate(-3deg);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 18px 36px rgba(5, 25, 19, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    .receipt-top,
+    .receipt-total,
+    .receipt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .receipt-top {
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e7f5eb;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .receipt-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #c2e8ce;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .receipt-status::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #85d8a0;
+      content: "";
+    }
+
+    .receipt-row {
+      padding-top: 13px;
+      color: #c6d9cd;
+      font-size: 11px;
+    }
+
+    .receipt-total {
+      margin-top: 16px;
+      padding-top: 13px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .brand-footer {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #b4cbbd;
+      font-size: 11px;
+    }
+
+    .brand-footer svg {
+      color: #8bd3a1;
+    }
+
+    .form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px clamp(36px, 6vw, 76px);
+    }
+
+    .form-content {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .form-heading {
+      margin-bottom: 32px;
+    }
+
+    .form-heading h2 {
+      margin: 0;
+      font-size: 29px;
+      font-weight: 650;
+      letter-spacing: -1.1px;
+    }
+
+    .form-heading p {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .role-label,
+    .field-label {
+      display: block;
+      margin-bottom: 10px;
+      color: #35423d;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .role-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 25px;
+    }
+
+    .role-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 62px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: #53615b;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .role-btn:hover {
+      border-color: #b6d2c2;
+      background: #fbfdfb;
+    }
+
+    .role-btn.active {
+      border-color: #34836a;
+      color: #155d48;
+      background: #f1f8f3;
+      box-shadow: 0 0 0 2px rgba(52, 131, 106, 0.08);
+    }
+
+    .role-btn:focus-visible,
+    .submit-btn:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(52, 131, 106, 0.22);
+      outline-offset: 2px;
+    }
+
+    .role-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      place-items: center;
+      border-radius: 9px;
+      color: #65746c;
+      background: #f1f4f1;
+    }
+
+    .role-btn.active .role-icon {
+      color: #176b54;
+      background: #e0f0e5;
+    }
+
+    .role-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .role-detail {
+      display: block;
+      margin-top: 3px;
+      color: #8a958f;
+      font-size: 10px;
+    }
+
+    .field {
+      margin-bottom: 19px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      color: #87938d;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px 0 42px;
+      border: 1px solid #dfe6e1;
+      border-radius: 9px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      font-size: 13px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .input-wrap input::placeholder {
+      color: #a5aea9;
+    }
+
+    .input-wrap input:focus {
+      border-color: #4c997d;
+      box-shadow: 0 0 0 3px rgba(52, 131, 106, 0.1);
+    }
+
+    .submit-btn {
+      display: flex;
+      width: 100%;
+      height: 49px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 7px;
+      border: 0;
+      border-radius: 9px;
+      color: #fff;
+      background: var(--green);
+      box-shadow: 0 6px 14px rgba(23, 107, 84, 0.18);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+      transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      background: var(--green-dark);
+      box-shadow: 0 9px 18px rgba(23, 107, 84, 0.23);
+    }
+
+    .form-note {
+      margin: 21px 0 0;
+      color: #87938d;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .login-feedback {
+      min-height: 0;
+      margin: 12px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .login-feedback:not(:empty) {
+      min-height: 18px;
+    }
+
+    .login-feedback.error {
+      color: #b42318;
+    }
+
+    .login-feedback.success {
+      color: var(--green-dark);
+    }
+
+    .demo-credentials {
+      margin-top: 23px;
+      padding: 15px;
+      border: 1px solid #e5ece7;
+      border-radius: 11px;
+      background: #f8faf8;
+    }
+
+    .demo-title {
+      margin: 0 0 11px;
+      color: #35423d;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .demo-account + .demo-account {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e5ece7;
+    }
+
+    .demo-role {
+      display: block;
+      margin-bottom: 4px;
+      color: #176b54;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .demo-values {
+      color: #67746d;
+      font-size: 10px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .demo-values strong {
+      color: #35423d;
+      font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 20px;
+      }
+
+      .login-shell {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        min-height: 0;
+        border-radius: 20px;
+      }
+
+      .brand-panel {
+        min-height: 212px;
+        padding: 25px 29px;
+      }
+
+      .brand-content {
+        margin-top: 32px;
+      }
+
+      .brand-content h1 {
+        max-width: 400px;
+        font-size: 30px;
+        letter-spacing: -1.1px;
+      }
+
+      .brand-copy,
+      .receipt-card,
+      .brand-footer {
+        display: none;
+      }
+
+      .form-panel {
+        padding: 34px 29px 38px;
+      }
+
+      .form-heading {
+        margin-bottom: 25px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      body {
+        padding: 12px;
+      }
+
+      .role-options {
+        gap: 8px;
+      }
+
+      .role-btn {
+        gap: 7px;
+        padding: 9px;
+      }
+
+      .role-icon {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="login-shell">
+    <section class="brand-panel" aria-label="MICS">
+      <div class="brand-mark">
+        <span class="mark-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+            <path d="M5 4.75h14v14.5H5zM8.5 9h7M8.5 12h7M8.5 15h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>MICS</span>
+      </div>
+
+      <div class="brand-content">
+        <p class="eyebrow">Your business, in balance</p>
+        <h1>Make every sale count.</h1>
+        <p class="brand-copy">A simpler way to keep your checkout moving and your business on track.</p>
+
+        <div class="receipt-card" aria-hidden="true">
+          <div class="receipt-top">
+            <span>Sale completed</span>
+            <span class="receipt-status">Paid</span>
+          </div>
+          <div class="receipt-row"><span>Everyday essentials</span><span>$24.50</span></div>
+          <div class="receipt-row"><span>Fresh produce</span><span>$18.25</span></div>
+          <div class="receipt-total"><span>Total</span><span>$42.75</span></div>
+        </div>
+      </div>
+
+      <div class="brand-footer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3 5 6v5c0 4.5 2.9 8 7 10 4.1-2 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Secure access for your team
+      </div>
+    </section>
+
+    <section class="form-panel" aria-labelledby="welcome-heading">
+      <div class="form-content">
+        <header class="form-heading">
+          <h2 id="welcome-heading">Welcome back</h2>
+          <p>Sign in to continue to your workspace.</p>
+        </header>
+
+        <form id="loginForm">
+          <span class="role-label" id="role-label">Choose your account</span>
+          <div class="role-options" role="group" aria-labelledby="role-label">
+            <button type="button" class="role-btn active" id="btnManager" aria-pressed="true" onclick="selectRole('manager')">
+              <span class="role-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20m6-8a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7-3h4m-2-2v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span><span class="role-name">Manager</span><span class="role-detail">Full access</span></span>
+            </button>
+            <button type="button" class="role-btn" id="btnCashier" aria-pressed="false" onclick="selectRole('cashier')">
+              <span class="role-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 9h16v11H4zM7 9V6.5A2.5 2.5 0 0 1 9.5 4h5A2.5 2.5 0 0 1 17 6.5V9m-8 4h6m-6 3h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span><span class="role-name">Cashier</span><span class="role-detail">Checkout access</span></span>
+            </button>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="email">Email address</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="m5 7 7 5.5L19 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="username" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="password">Password</label>
+            <div class="input-wrap">
+              <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Sign in
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+        <p id="loginFeedback" class="login-feedback" role="status" aria-live="polite"></p>
+        <aside class="demo-credentials" aria-label="Demo login credentials">
+          <p class="demo-title">Demo accounts <span>(local testing only)</span></p>
+          <div class="demo-account">
+            <span class="demo-role">Manager</span>
+            <div class="demo-values"><strong>Email:</strong> manager@example.com<br><strong>Password:</strong> Manager123!</div>
+          </div>
+          <div class="demo-account">
+            <span class="demo-role">Cashier</span>
+            <div class="demo-values"><strong>Email:</strong> cashier@example.com<br><strong>Password:</strong> Cashier123!</div>
+          </div>
+        </aside>
+        <p class="form-note">These demo credentials are visible in the page source. Do not use them for real accounts.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let selectedRole = 'manager';
+    const demoAccounts = {
+      manager: { email: 'manager@example.com', password: 'Manager123!' },
+      cashier: { email: 'cashier@example.com', password: 'Cashier123!' }
+    };
+
+    function selectRole(role) {
+      selectedRole = role;
+      const isManager = role === 'manager';
+      document.getElementById('btnManager').classList.toggle('active', isManager);
+      document.getElementById('btnManager').setAttribute('aria-pressed', String(isManager));
+      document.getElementById('btnCashier').classList.toggle('active', !isManager);
+      document.getElementById('btnCashier').setAttribute('aria-pressed', String(!isManager));
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const account = demoAccounts[selectedRole];
+      const feedback = document.getElementById('loginFeedback');
+
+      if (email !== account.email || password !== account.password) {
+        feedback.className = 'login-feedback error';
+        feedback.textContent = 'Email or password does not match the selected demo account.';
+        return;
+      }
+
+      const roleName = selectedRole === 'manager' ? 'Manager' : 'Cashier';
+      if (selectedRole === 'manager') {
+        window.location.href = 'manager.html';
+        return;
+      }
+
+      feedback.className = 'login-feedback success';
+      feedback.textContent = roleName + ' demo sign-in successful. The dashboard is not available yet.';
+    });
+  </script>
+</body>
+</html>

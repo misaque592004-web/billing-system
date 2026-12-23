@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f7fc">
+  <title>Cashier Management | MICS</title>
+  <style>
+    :root {
+      --ink: #192c46;
+      --muted: #6f7d91;
+      --line: #d4dfed;
+      --blue: #082d5b;
+      --blue-soft: #e0edff;
+      --canvas: #ffffff;
+      --sidebar: #f3f7fc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 340px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .app-shell {
+      display: grid;
+      min-height: 100vh;
+      grid-template-columns: 192px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      border-right: 1px solid var(--line);
+      background: var(--sidebar);
+    }
+
+    .brand {
+      display: flex;
+      height: 64px;
+      flex: 0 0 64px;
+      align-items: center;
+      gap: 9px;
+      padding: 0 21px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-icon {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      place-items: center;
+      border-radius: 7px;
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .brand-name {
+      color: #16375f;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      display: block;
+      margin-top: 2px;
+      color: #65758a;
+      font-size: 10px;
+      font-weight: 400;
+    }
+
+    .side-nav {
+      display: grid;
+      align-content: start;
+      gap: 3px;
+      padding: 18px 14px;
+    }
+
+    .nav-item {
+      display: flex;
+      min-height: 31px;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px;
+      border-radius: 6px;
+      color: #465367;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover { background: #eaf1fa; }
+    .nav-item.active { color: #123d70; background: var(--blue-soft); }
+    .nav-item.sub-item { padding-left: 30px; font-weight: 400; }
+    .nav-item svg { flex: 0 0 14px; color: #64748b; }
+    .nav-item.active svg { color: #123d70; }
+    .nav-group-label { margin: 8px 0 0; }
+
+    .logout {
+      display: flex;
+      min-height: 60px;
+      align-items: center;
+      gap: 9px;
+      margin-top: auto;
+      padding: 0 23px;
+      border-top: 1px solid var(--line);
+      color: #c62828;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .logout:hover { background: #fff7f7; }
+
+    .main-area { min-width: 0; }
+
+    .topbar {
+      display: flex;
+      height: 48px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.25px;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .global-search {
+      position: relative;
+      width: 193px;
+    }
+
+    .global-search svg {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      color: #74849a;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .global-search input {
+      width: 100%;
+      height: 25px;
+      padding: 0 9px 0 27px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      outline: none;
+      color: var(--ink);
+      background: #f4f7fb;
+      font-size: 10px;
+    }
+
+    .global-search input:focus,
+    .filter-search input:focus,
+    .filter-select:focus,
+    .modal-input:focus {
+      border-color: #789bc5;
+      box-shadow: 0 0 0 2px rgba(58, 113, 178, 0.12);
+      outline: none;
+    }
+
+    .icon-button {
+      position: relative;
+      display: grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: #3e5877;
+      background: #fff;
+    }
+
+    .icon-button:hover { background: #f4f7fb; }
+
+    .notification-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      top: 5px;
+      right: 5px;
+      border: 1px solid #fff;
+      border-radius: 50%;
+      background: #ed4343;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avatar {
+      display: grid;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--blue);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .profile-name {
+      color: #344359;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .profile-role {
+      display: block;
+      margin-top: 1px;
+      color: #778499;
+      font-size: 9px;
+      font-weight: 400;
+    }
+
+    .content {
+      padding: 17px 18px 32px;
+    }
+
+    .toolbar {
+      display: flex;
+      min-height: 56px;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(31, 57, 87, 0.04);
+    }
+
+    .filter-search {
+      position: relative;
+      width: 216px;
+    }
+
+    .filter-search svg {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      color: #647b98;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .filter-search input,
+    .filter-select {
+      height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      outline: none;
+      color: #36465d;
+      background: #fff;
+      font-size: 10px;
+    }
+
+    .filter-search input {
+      width: 100%;
+      padding: 0 9px 0 27px;
+    }
+
+    .filter-search input::placeholder { color: #8390a3; }
+    .filter-select { min-width: 63px; padding: 0 8px; }
+
+    .primary-button {
+      display: inline-flex;
+      min-height: 31px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-left: auto;
+      padding: 0 12px;
+      border: 1px solid var(--blue);
+      border-radius: 6px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 10px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .primary-button:hover { background: #124477; }
+
+    .table-card {
+      margin-top: 17px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(31, 57, 87, 0.04);
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 700px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead { background: #f3f6fa; }
+
+    th {
+      height: 31px;
+      padding: 0 9px;
+      border-bottom: 1px solid var(--line);
+      color: #5d6878;
+      font-size: 9px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    td {
+      height: 41px;
+      padding: 0 9px;
+      border-bottom: 1px solid var(--line);
+      color: #20334d;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+    .username { color: #123d70; font-family: Consolas, monospace; font-size: 10px; font-weight: 700; }
+    .masked-password { color: #4c5b70; letter-spacing: 2px; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 9px;
+      line-height: 1.2;
+    }
+
+    .status-pill.active { color: #167447; background: #d9f7e4; }
+    .status-pill.inactive { color: #626d7d; background: #e5eaf1; }
+
+    .actions-cell { text-align: right; }
+    .row-actions { display: flex; justify-content: flex-end; gap: 5px; }
+
+    .small-button {
+      min-height: 24px;
+      padding: 0 7px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #123d70;
+      background: #fff;
+      font-size: 9px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .small-button:hover { background: #f4f7fb; }
+    .small-button.danger { color: #c62828; }
+    .small-button.success { color: #16814b; }
+
+    .table-footer {
+      min-height: 37px;
+      padding: 11px 14px;
+      border-top: 1px solid var(--line);
+      color: #657286;
+      background: #f3f6fa;
+      font-size: 10px;
+    }
+
+    .empty-row { height: 72px; color: #778499; text-align: center; }
+
+    dialog {
+      width: min(420px, calc(100% - 28px));
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      box-shadow: 0 22px 70px rgba(20, 42, 70, 0.25);
+    }
+
+    dialog::backdrop { background: rgba(16, 34, 57, 0.38); }
+
+    .dialog-content { padding: 21px; }
+    .dialog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .dialog-header h2 { margin: 0; font-size: 17px; }
+
+    .close-button {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 6px;
+      color: #52647c;
+      background: #f1f5f9;
+      font-size: 18px;
+    }
+
+    .modal-field { display: grid; gap: 6px; margin-bottom: 13px; }
+    .modal-field label { color: #43536b; font-size: 11px; font-weight: 600; }
+    .modal-input { height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; outline: none; font-size: 12px; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    .dialog-actions .primary-button { margin-left: 0; }
+    .cancel-button { min-height: 31px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; color: #43536b; background: #fff; font-size: 10px; }
+
+    @media (max-width: 800px) {
+      .app-shell { grid-template-columns: 166px minmax(0, 1fr); }
+      .brand { padding: 0 14px; }
+      .side-nav { padding-right: 9px; padding-left: 9px; }
+      .topbar { padding: 0 12px; }
+      .content { padding: 14px 12px; }
+      .global-search { width: 150px; }
+      .profile-name { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { height: 52px; flex-basis: 52px; }
+      .side-nav { display: flex; overflow-x: auto; gap: 5px; padding: 7px 10px; }
+      .nav-item { flex: 0 0 auto; min-height: 30px; }
+      .nav-item.sub-item, .nav-group-label, .logout { display: none; }
+      .topbar { height: 48px; gap: 8px; }
+      .page-title { font-size: 13px; }
+      .top-actions { gap: 7px; }
+      .global-search { width: clamp(90px, 28vw, 160px); }
+      .content { padding: 12px 10px; }
+      .toolbar { flex-wrap: wrap; }
+      .filter-search { width: min(100%, 220px); flex: 1 1 170px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="manager.html" aria-label="MICS Billing Manager">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="20" r="1.2" fill="currentColor"/><circle cx="18" cy="20" r="1.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">MICS<span class="brand-subtitle">Billing Manager</span></span>
+      </a>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item" href="#" aria-label="Dashboard">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h5v5H1zm9 0h5v5h-5zM1 10h5v5H1zm9 0h5v5h-5z"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-item" href="company-settings.html" aria-label="Company Settings">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 5h12v9H2zM1 5l2-3h10l2 3M6 5v2h4V5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          Company Settings
+        </a>
+        <a class="nav-item nav-group-label" href="#" aria-label="Product Management">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12v10H2zM4 4V2h8v2M5 7h6M5 10h6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          Product Management
+        </a>
+        <a class="nav-item sub-item" href="add-product.html"><span aria-hidden="true">⊕</span> Add Product</a>
+        <a class="nav-item sub-item" href="#"><span aria-hidden="true">☷</span> Product List</a>
+        <a class="nav-item active" href="manager.html" aria-current="page">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3h12v11H2zM5 3V1h6v2M5 7h2m2 0h2M5 10h2m2 0h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Cashier Management
+        </a>
+        <a class="nav-item" href="#"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h8l2 2v10H3zM5 7h6M5 10h6M5 4h4" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Bill History</a>
+      </nav>
+
+      <a class="logout" href="index.html">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3H3v10h3m4-2 3-3-3-3m3 3H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Logout
+      </a>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <h1 class="page-title">Cashier Management</h1>
+        <div class="top-actions">
+          <label class="global-search">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <input type="search" placeholder="Search bills, products..." aria-label="Search bills and products">
+          </label>
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12.5 6a4.5 4.5 0 0 0-9 0c0 5-2 5-2 6.5h13C14.5 11 12.5 11 12.5 6ZM6 14h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <div class="profile">
+            <span class="avatar" aria-hidden="true">RK</span>
+            <span class="profile-name">Rajesh Kulkarni<span class="profile-role">Store Manager</span></span>
+          </div>
+        </div>
+      </header>
+
+      <section class="content" aria-label="Cashier accounts">
+        <div class="toolbar">
+          <label class="filter-search">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <input id="cashierSearch" type="search" placeholder="Search cashier name or username..." aria-label="Search cashier name or username">
+          </label>
+          <select id="statusFilter" class="filter-select" aria-label="Filter by account status">
+            <option value="all">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+          <button id="addCashierButton" class="primary-button" type="button">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 13v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1M9 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm4-1h3m-1.5-1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            Add Cashier
+          </button>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Cashier Name</th>
+                  <th scope="col">Username</th>
+                  <th scope="col">Password</th>
+                  <th scope="col">Mobile Number</th>
+                  <th scope="col">Account Status</th>
+                  <th scope="col" class="actions-cell">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cashierRows"></tbody>
+            </table>
+          </div>
+          <div class="table-footer" id="tableCount" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="cashierDialog">
+    <form id="cashierForm" class="dialog-content">
+      <div class="dialog-header">
+        <h2 id="dialogTitle">Add Cashier</h2>
+        <button class="close-button" id="closeDialogButton" type="button" aria-label="Close">×</button>
+      </div>
+      <label class="modal-field"><span>Name</span><input class="modal-input" id="cashierName" required></label>
+      <label class="modal-field"><span>Username</span><input class="modal-input" id="cashierUsername" required></label>
+      <label class="modal-field"><span>Mobile number</span><input class="modal-input" id="cashierMobile" type="tel" required></label>
+      <label class="modal-field"><span>Password</span><input class="modal-input" id="cashierPassword" type="password" required></label>
+      <div class="dialog-actions">
+        <button class="cancel-button" id="cancelDialogButton" type="button">Cancel</button>
+        <button class="primary-button" type="submit">Save Cashier</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    let cashiers = [
+      { id: 1, name: 'Rohan Deshmukh', username: 'rohan.pos01', password: 'demo1', mobile: '+91 98221 11408', active: true },
+      { id: 2, name: 'Sneha Patil', username: 'sneha.pos02', password: 'demo2', mobile: '+91 97654 22890', active: true },
+      { id: 3, name: 'Amit Joshi', username: 'amit.pos03', password: 'demo3', mobile: '+91 99210 78341', active: true },
+      { id: 4, name: 'Vikram Sawant', username: 'vikram.pos04', password: 'demo4', mobile: '+91 98812 50912', active: false }
+    ];
+    let editingCashierId = null;
+
+    const cashierRows = document.getElementById('cashierRows');
+    const cashierSearch = document.getElementById('cashierSearch');
+    const statusFilter = document.getElementById('statusFilter');
+    const tableCount = document.getElementById('tableCount');
+    const cashierDialog = document.getElementById('cashierDialog');
+    const cashierForm = document.getElementById('cashierForm');
+
+    function renderCashiers() {
+      const query = cashierSearch.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      const filtered = cashiers.filter(function (cashier) {
+        const matchesQuery = cashier.name.toLowerCase().includes(query) || cashier.username.toLowerCase().includes(query);
+        const matchesStatus = status === 'all' || (status === 'active') === cashier.active;
+        return matchesQuery && matchesStatus;
+      });
+
+      cashierRows.replaceChildren();
+
+      if (filtered.length === 0) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 6;
+        cell.className = 'empty-row';
+        cell.textContent = 'No cashiers match your search.';
+        row.appendChild(cell);
+        cashierRows.appendChild(row);
+      }
+
+      filtered.forEach(function (cashier) {
+        const row = document.createElement('tr');
+        const values = [
+          { text: cashier.name },
+          { text: cashier.username, className: 'username' },
+          { text: '••••••••', className: 'masked-password' },
+          { text: cashier.mobile },
+          { status: cashier.active }
+        ];
+
+        values.forEach(function (value) {
+          const cell = document.createElement('td');
+          if (value.status !== undefined) {
+            const pill = document.createElement('span');
+            pill.className = 'status-pill ' + (value.status ? 'active' : 'inactive');
+            pill.textContent = value.status ? 'Active' : 'Inactive';
+            cell.appendChild(pill);
+          } else {
+            cell.textContent = value.text;
+            if (value.className) cell.className = value.className;
+          }
+          row.appendChild(cell);
+        });
+
+        const actionsCell = document.createElement('td');
+        actionsCell.className = 'actions-cell';
+        const actions = document.createElement('div');
+        actions.className = 'row-actions';
+        const editButton = document.createElement('button');
+        editButton.type = 'button';
+        editButton.className = 'small-button';
+        editButton.textContent = 'Edit Cashier';
+        editButton.addEventListener('click', function () { openCashierDialog(cashier); });
+
+        const statusButton = document.createElement('button');
+        statusButton.type = 'button';
+        statusButton.className = 'small-button ' + (cashier.active ? 'danger' : 'success');
+        statusButton.textContent = cashier.active ? 'Deactivate' : 'Activate';
+        statusButton.addEventListener('click', function () {
+          cashier.active = !cashier.active;
+          renderCashiers();
+        });
+
+        actions.append(editButton, statusButton);
+        actionsCell.appendChild(actions);
+        row.appendChild(actionsCell);
+        cashierRows.appendChild(row);
+      });
+
+      tableCount.textContent = 'Showing ' + filtered.length + ' of ' + cashiers.length + ' cashiers';
+    }
+
+    function openCashierDialog(cashier) {
+      editingCashierId = cashier ? cashier.id : null;
+      document.getElementById('dialogTitle').textContent = cashier ? 'Edit Cashier' : 'Add Cashier';
+      document.getElementById('cashierName').value = cashier ? cashier.name : '';
+      document.getElementById('cashierUsername').value = cashier ? cashier.username : '';
+      document.getElementById('cashierMobile').value = cashier ? cashier.mobile : '';
+      document.getElementById('cashierPassword').value = '';
+      document.getElementById('cashierPassword').required = !cashier;
+      document.getElementById('cashierPassword').placeholder = cashier ? 'Leave blank to keep current password' : '';
+      cashierDialog.showModal();
+      document.getElementById('cashierName').focus();
+    }
+
+    document.getElementById('addCashierButton').addEventListener('click', function () {
+      openCashierDialog(null);
+    });
+    document.getElementById('closeDialogButton').addEventListener('click', function () { cashierDialog.close(); });
+    document.getElementById('cancelDialogButton').addEventListener('click', function () { cashierDialog.close(); });
+    cashierSearch.addEventListener('input', renderCashiers);
+    statusFilter.addEventListener('change', renderCashiers);
+
+    cashierForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('cashierName').value.trim();
+      const username = document.getElementById('cashierUsername').value.trim();
+      const mobile = document.getElementById('cashierMobile').value.trim();
+      const password = document.getElementById('cashierPassword').value;
+
+      if (editingCashierId === null) {
+        cashiers.push({
+          id: Date.now(),
+          name: name,
+          username: username,
+          mobile: mobile,
+          password: password,
+          active: true
+        });
+      } else {
+        const cashier = cashiers.find(function (item) { return item.id === editingCashierId; });
+        cashier.name = name;
+        cashier.username = username;
+        cashier.mobile = mobile;
+        if (password) cashier.password = password;
+      }
+
+      cashierDialog.close();
+      cashierForm.reset();
+      renderCashiers();
+    });
+
+    document.querySelectorAll('.side-nav a[href="#"]').forEach(function (link) {
+      link.addEventListener('click', function (event) { event.preventDefault(); });
+    });
+
+    renderCashiers();
+  </script>
+</body>
+</html>

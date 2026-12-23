@@ -1,0 +1,87 @@
+import { useState } from 'react';
+import { ArrowRight, LockKeyhole, Mail, ShieldCheck, ShoppingCart, UserRoundCog, WalletCards } from 'lucide-react';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth';
+import { errorMessage } from '../api';
+
+export default function LoginPage() {
+  const { user, loading, login } = useAuth();
+  const navigate = useNavigate();
+  const [role, setRole] = useState('MANAGER');
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  if (loading) return <div className="loading-screen">Loading your workspace…</div>;
+  if (user) return <Navigate to={user.role === 'MANAGER' ? '/manager/dashboard' : '/cashier/pos'} replace />;
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setError('');
+    setSubmitting(true);
+    try {
+      const signedInUser = await login({ identifier, password, role });
+      navigate(signedInUser.role === 'MANAGER' ? '/manager/dashboard' : '/cashier/pos', { replace: true });
+    } catch (requestError) {
+      setError(errorMessage(requestError, 'Unable to sign in. Please try again.'));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <main className="login-page">
+      <section className="login-shell">
+        <aside className="login-brand-panel">
+          <div className="brand login-brand"><span className="brand-icon"><ShoppingCart size={20} /></span><span className="brand-copy"><strong>MICS</strong><small>Billing System</small></span></div>
+          <div className="login-promo">
+            <span className="eyebrow">Your business, in balance</span>
+            <h1>Make every sale count.</h1>
+            <p>A simpler way to keep your checkout moving and your business on track.</p>
+            <div className="receipt-preview">
+              <div><strong>Sale completed</strong><span className="paid-tag">Paid</span></div>
+              <p><span>Everyday essentials</span><span>₹248.00</span></p>
+              <p><span>Fresh produce</span><span>₹182.50</span></p>
+              <footer><strong>Total</strong><strong>₹430.50</strong></footer>
+            </div>
+          </div>
+          <div className="login-security"><ShieldCheck size={15} /> Secure access for your team</div>
+        </aside>
+
+        <section className="login-form-panel">
+          <div className="login-form-content">
+            <header className="login-heading"><h2>Welcome back</h2><p>Sign in to continue to your workspace.</p></header>
+            <form onSubmit={handleSubmit}>
+              <span className="field-label">Choose your account</span>
+              <div className="role-picker">
+                <button type="button" className={role === 'MANAGER' ? 'role-card selected' : 'role-card'} onClick={() => setRole('MANAGER')} aria-pressed={role === 'MANAGER'}>
+                  <span className="role-icon"><UserRoundCog size={18} /></span><span><strong>Manager</strong><small>Full access</small></span>
+                </button>
+                <button type="button" className={role === 'CASHIER' ? 'role-card selected' : 'role-card'} onClick={() => setRole('CASHIER')} aria-pressed={role === 'CASHIER'}>
+                  <span className="role-icon"><WalletCards size={18} /></span><span><strong>Cashier</strong><small>Checkout access</small></span>
+                </button>
+              </div>
+              <label className="field">
+                <span>Email or username</span>
+                <span className="input-wrap"><Mail size={16} /><input value={identifier} onChange={(event) => setIdentifier(event.target.value)} autoComplete="username" required placeholder="you@company.com" /></span>
+              </label>
+              <label className="field">
+                <span>Password</span>
+                <span className="input-wrap"><LockKeyhole size={16} /><input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required placeholder="Enter your password" /></span>
+              </label>
+              {error && <p className="form-message error" role="alert">{error}</p>}
+              <button className="primary-button login-submit" type="submit" disabled={submitting}>{submitting ? 'Signing in…' : 'Sign in'} <ArrowRight size={16} /></button>
+            </form>
+            <div className="demo-credentials">
+              <strong>Demo accounts <span>local testing only</span></strong>
+              <p><b>Manager</b> manager@example.com / Manager123!</p>
+              <p><b>Cashier</b> cashier@example.com / Cashier123!</p>
+            </div>
+            <p className="login-footnote">Demo accounts are for local testing. Configure a secure backend before using real accounts.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+  );
+}

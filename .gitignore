@@ -1,0 +1,7 @@
+node_modules/
+frontend/dist/
+.env
+backend/.env
+frontend/.env
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
