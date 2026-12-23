@@ -1,6 +1,6 @@
 const money = (value) => `₹${Number(value || 0).toFixed(2)}`;
 
-export async function downloadBillPdf(sale) {
+export async function downloadBillPdf(sale, companyName = 'Mohammad Isaque Computer Solution MICS') {
   const { jsPDF } = await import('jspdf');
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
   const left = 16;
@@ -9,8 +9,9 @@ export async function downloadBillPdf(sale) {
 
   pdf.setFontSize(18);
   pdf.setFont('helvetica', 'bold');
-  pdf.text('MICS RETAIL', left, y);
-  y += 8;
+  const companyLines = pdf.splitTextToSize(companyName, right - left);
+  pdf.text(companyLines, left, y);
+  y += Math.max(8, companyLines.length * 7);
   pdf.setFontSize(10);
   pdf.setFont('helvetica', 'normal');
   pdf.text('GST BILL', left, y);

@@ -38,12 +38,12 @@ async function main() {
   }
 
   const productData = [
-    { code: 'MICS-1001', name: 'Fortune Sunflower Oil 1L', category: 'Groceries', unit: 'Litre', price: 148, gstPercent: 5, discountPercent: 0, stock: 40, description: 'Refined sunflower oil, 1 litre pack.' },
-    { code: 'MICS-1002', name: 'Basmati Rice 5kg', category: 'Groceries', unit: 'Pack', price: 625, gstPercent: 5, discountPercent: 2, stock: 28, description: 'Premium long-grain rice.' },
-    { code: 'MICS-1003', name: 'Whole Milk 1L', category: 'Dairy', unit: 'Litre', price: 68, gstPercent: 0, discountPercent: 0, stock: 36, description: 'Fresh pasteurized whole milk.' },
-    { code: 'MICS-1004', name: 'Mineral Water 1L', category: 'Beverages', unit: 'Piece', price: 20, gstPercent: 18, discountPercent: 0, stock: 96, description: 'One litre drinking water bottle.' },
-    { code: 'MICS-1005', name: 'Dishwash Liquid 500ml', category: 'Household', unit: 'Piece', price: 115, gstPercent: 18, discountPercent: 5, stock: 4, description: 'Lemon dishwash liquid.' },
-    { code: 'MICS-1006', name: 'Bath Soap 125g', category: 'Personal Care', unit: 'Piece', price: 42, gstPercent: 18, discountPercent: 0, stock: 52, description: 'Gentle daily-use bath soap.' }
+    { code: 'MICS-1001', name: 'Logitech M185 Wireless Mouse', category: 'Computer Accessories', unit: 'Piece', price: 799, gstPercent: 18, discountPercent: 0, stock: 40, description: 'Wireless optical mouse with USB receiver.' },
+    { code: 'MICS-1002', name: 'Dell USB Keyboard', category: 'Computer Accessories', unit: 'Piece', price: 999, gstPercent: 18, discountPercent: 2, stock: 28, description: 'Full-size wired USB keyboard.' },
+    { code: 'MICS-1003', name: 'Kingston 16GB DDR4 RAM', category: 'Computer Hardware', unit: 'Piece', price: 3299, gstPercent: 18, discountPercent: 0, stock: 36, description: '16GB DDR4 desktop memory module.' },
+    { code: 'MICS-1004', name: 'TP-Link Wi-Fi 6 Router', category: 'Networking', unit: 'Piece', price: 4299, gstPercent: 18, discountPercent: 0, stock: 16, description: 'Dual-band Wi-Fi 6 wireless router.' },
+    { code: 'MICS-1005', name: 'Samsung 1TB NVMe SSD', category: 'Storage', unit: 'Piece', price: 6499, gstPercent: 18, discountPercent: 5, stock: 4, description: '1TB M.2 NVMe solid-state drive.' },
+    { code: 'MICS-1006', name: 'Zebronics 650W Power Supply', category: 'Computer Hardware', unit: 'Piece', price: 4299, gstPercent: 18, discountPercent: 0, stock: 12, description: '650W power supply for desktop computers.' }
   ];
   const products = [];
   for (const product of productData) {
@@ -53,7 +53,7 @@ async function main() {
   await prisma.companySettings.create({
     data: {
       id: 1,
-      companyName: 'MICS Retail Pvt. Ltd.',
+      companyName: 'Mohammad Isaque Computer Solution MICS',
       gstNumber: '27AABCM1234F1Z5',
       mobileNumber: '+91 90000 12345',
       emailAddress: 'billing@mics.example',

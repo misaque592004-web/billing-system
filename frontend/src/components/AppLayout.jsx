@@ -149,7 +149,7 @@ export default function AppLayout() {
       <aside className="sidebar">
         <NavLink className="brand" to={isManager ? '/manager/dashboard' : '/cashier/pos'}>
           <span className="brand-icon"><ShoppingCart size={19} /></span>
-          <span className="brand-copy"><strong>MICS</strong><small>Billing Manager</small></span>
+          <span className="brand-copy"><strong>MICS</strong><small>Computer &amp; Electronics</small></span>
         </NavLink>
         <nav className="side-nav" aria-label="Main navigation">
           {navigation.map((item) => {

@@ -22,7 +22,7 @@ export default function Receipt({ sale, onClose }) {
     <div className="modal-backdrop" role="presentation">
       <section className="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
         <header className="modal-header">
-          <div><h2 id="receipt-title">MICS Retail</h2><p>GST receipt · {sale.invoiceNumber}</p></div>
+          <div><h2 id="receipt-title">Mohammad Isaque Computer Solution MICS</h2><p>GST receipt · {sale.invoiceNumber}</p></div>
           <button className="icon-button" type="button" onClick={onClose} aria-label="Close receipt"><X size={17} /></button>
         </header>
         <div className="receipt-meta">

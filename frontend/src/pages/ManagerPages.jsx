@@ -140,7 +140,7 @@ export function ProductList() {
 const initialProduct = {
   code: '',
   name: '',
-  category: 'Groceries',
+  category: 'Computer Hardware',
   unit: 'Piece',
   price: '',
   gstPercent: 5,
@@ -204,9 +204,9 @@ export function ProductForm() {
             <PageError>{error}</PageError>
             <div className="form-grid">
               <label className="field"><span>Product Code (Unique)</span><input name="code" value={product.code} onChange={updateField} placeholder="E.g. MICS-1007" required /></label>
-              <label className="field"><span>Product Name</span><input name="name" value={product.name} onChange={updateField} placeholder="e.g. Fortune Sunflower Oil 1L" required /></label>
-              <label className="field"><span>Category</span><select name="category" value={product.category} onChange={updateField}>{['Groceries', 'Beverages', 'Dairy', 'Personal Care', 'Household', 'Other'].map((value) => <option key={value}>{value}</option>)}</select></label>
-              <label className="field"><span>Unit</span><select name="unit" value={product.unit} onChange={updateField}>{['Piece', 'Pack', 'Litre', 'Millilitre', 'Kilogram', 'Gram'].map((value) => <option key={value}>{value}</option>)}</select></label>
+              <label className="field"><span>Product Name</span><input name="name" value={product.name} onChange={updateField} placeholder="e.g. 1TB NVMe SSD" required /></label>
+              <label className="field"><span>Category</span><select name="category" value={product.category} onChange={updateField}>{['Computer Hardware', 'Computer Accessories', 'Electronics', 'Networking', 'Storage', 'Other'].map((value) => <option key={value}>{value}</option>)}</select></label>
+              <label className="field"><span>Unit</span><select name="unit" value={product.unit} onChange={updateField}>{['Piece', 'Set', 'Pair', 'Pack', 'Meter', 'Box'].map((value) => <option key={value}>{value}</option>)}</select></label>
               <label className="field"><span>Selling Price (₹)</span><input name="price" type="number" min="0.01" step="0.01" value={product.price} onChange={updateField} required /></label>
               <label className="field"><span>GST Percentage</span><select name="gstPercent" value={product.gstPercent} onChange={updateField}>{[0, 5, 12, 18, 28].map((value) => <option key={value} value={value}>{value}%</option>)}</select></label>
               <label className="field"><span>Product Discount (%)</span><input name="discountPercent" type="number" min="0" max="100" step="0.01" value={product.discountPercent} onChange={updateField} /></label>
@@ -326,7 +326,7 @@ export function CashierManagement() {
 }
 
 const companyDefaults = {
-  companyName: 'MICS Retail Pvt. Ltd.',
+  companyName: 'Mohammad Isaque Computer Solution MICS',
   gstNumber: '27AABCM1234F1Z5',
   mobileNumber: '+91 90000 12345',
   emailAddress: 'billing@mics.example',
@@ -395,7 +395,7 @@ export function CompanySettings() {
   function loadTestData() {
     setSettings({
       ...companyDefaults,
-      companyName: 'MICS Demo Store',
+      companyName: 'Mohammad Isaque Computer Solution MICS',
       mobileNumber: '+91 90000 00000',
       emailAddress: 'test@mics.example',
       address: '123 Test Road, Pune, Maharashtra'

@@ -38,16 +38,16 @@ export default function LoginPage() {
     <main className="login-page">
       <section className="login-shell">
         <aside className="login-brand-panel">
-          <div className="brand login-brand"><span className="brand-icon"><ShoppingCart size={20} /></span><span className="brand-copy"><strong>MICS</strong><small>Billing System</small></span></div>
+          <div className="brand login-brand"><span className="brand-icon"><ShoppingCart size={20} /></span><span className="brand-copy"><strong>MICS</strong><small>Computer &amp; Electronics</small></span></div>
           <div className="login-promo">
-            <span className="eyebrow">Your business, in balance</span>
-            <h1>Make every sale count.</h1>
-            <p>A simpler way to keep your checkout moving and your business on track.</p>
+            <span className="eyebrow">Mohammad Isaque Computer Solution</span>
+            <h1>Computer hardware, made simple.</h1>
+            <p>Manage computer parts, electronics, inventory, and checkout in one place.</p>
             <div className="receipt-preview">
               <div><strong>Sale completed</strong><span className="paid-tag">Paid</span></div>
-              <p><span>Everyday essentials</span><span>₹248.00</span></p>
-              <p><span>Fresh produce</span><span>₹182.50</span></p>
-              <footer><strong>Total</strong><strong>₹430.50</strong></footer>
+              <p><span>Wireless mouse</span><span>₹942.82</span></p>
+              <p><span>USB keyboard</span><span>₹1,155.24</span></p>
+              <footer><strong>Total</strong><strong>₹2,098.06</strong></footer>
             </div>
           </div>
           <div className="login-security"><ShieldCheck size={15} /> Secure access for your team</div>

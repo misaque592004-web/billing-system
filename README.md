@@ -1,6 +1,6 @@
 # MICS Billing System
 
-MICS is a local retail billing app with a React/Vite frontend and an Express API backed by Prisma and SQLite.
+MICS is a local computer hardware and electronics billing app for Mohammad Isaque Computer Solution (MICS), with a React/Vite frontend and an Express API backed by Prisma and SQLite.
 
 ## Requirements
 

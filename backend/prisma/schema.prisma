@@ -27,7 +27,7 @@ model Product {
   id             Int        @id @default(autoincrement())
   code           String     @unique
   name           String
-  category       String     @default("Groceries")
+  category       String     @default("Computer Hardware")
   unit           String     @default("Piece")
   price          Float
   gstPercent     Float      @default(0)

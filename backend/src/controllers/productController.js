@@ -1,7 +1,7 @@
 import { prisma } from '../lib/prisma.js';
 import { HttpError } from '../middleware/errors.js';
 
-const categories = ['Groceries', 'Beverages', 'Dairy', 'Personal Care', 'Household', 'Other'];
+const categories = ['Computer Hardware', 'Computer Accessories', 'Electronics', 'Networking', 'Storage', 'Other'];
 
 function readProduct(body, partial = false) {
   const data = {};
