@@ -16,18 +16,22 @@ export default function LoginPage() {
   if (loading) return <div className="loading-screen">Loading your workspace…</div>;
   if (user) return <Navigate to={user.role === 'MANAGER' ? '/manager/dashboard' : '/cashier/pos'} replace />;
 
-  async function handleSubmit(event) {
-    event.preventDefault();
+  async function signIn(credentials) {
     setError('');
     setSubmitting(true);
     try {
-      const signedInUser = await login({ identifier, password, role });
+      const signedInUser = await login(credentials);
       navigate(signedInUser.role === 'MANAGER' ? '/manager/dashboard' : '/cashier/pos', { replace: true });
     } catch (requestError) {
       setError(errorMessage(requestError, 'Unable to sign in. Please try again.'));
     } finally {
       setSubmitting(false);
     }
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    return signIn({ identifier, password, role });
   }
 
   return (
@@ -75,8 +79,8 @@ export default function LoginPage() {
             </form>
             <div className="demo-credentials">
               <strong>Demo accounts <span>local testing only</span></strong>
-              <p><b>Manager</b> manager@example.com / Manager123!</p>
-              <p><b>Cashier</b> cashier@example.com / Cashier123!</p>
+              <p><b>Manager</b> manager@example.com / Manager123! <button type="button" className="demo-login-button" disabled={submitting} onClick={() => signIn({ identifier: 'manager@example.com', password: 'Manager123!', role: 'MANAGER' })}>Sign in</button></p>
+              <p><b>Cashier</b> cashier@example.com / Cashier123! <button type="button" className="demo-login-button" disabled={submitting} onClick={() => signIn({ identifier: 'cashier@example.com', password: 'Cashier123!', role: 'CASHIER' })}>Sign in</button></p>
             </div>
             <p className="login-footnote">Demo accounts are for local testing. Configure a secure backend before using real accounts.</p>
           </div>
