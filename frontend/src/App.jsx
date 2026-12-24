@@ -3,11 +3,11 @@ import { useAuth } from './auth';
 import AppLayout from './components/AppLayout';
 import CashierPOS from './pages/CashierPOS';
 import LoginPage from './pages/LoginPage';
+import ProductForm from './pages/ProductForm';
 import {
   CashierManagement,
   CompanySettings,
   ManagerDashboard,
-  ProductForm,
   ProductList,
   SalesHistory
 } from './pages/ManagerPages';
